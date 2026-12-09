@@ -1,7 +1,7 @@
 # JailbreakMe
 
-jailbreakme.dev: an unofficial, one-page Safari jailbreak site in the iOS 6 lock-screen style, for Calif's exploit
-releases once they're public. Not affiliated with Calif. Static files on GitHub Pages, no build step.
+jailbreakme.dev: an unofficial, one-page Safari jailbreak site in the iOS 6 lock-screen style, kept ready for
+future jailbreaks that run from Safari. Static files on GitHub Pages, no build step.
 
 - `index.html`, `style.css`, `app.js`: the lock screen, the slider and the "Not yet!" popup. `info.html`: More Info.
 - `og.html` renders the link-preview card `og.jpg` (command inside it).
@@ -11,7 +11,7 @@ releases once they're public. Not affiliated with Calif. Static files on GitHub 
 - `push/`: the Cloudflare Worker for Web Push (`jailbreakme-push.ry-ha.workers.dev`, subscriptions in KV).
   Deploy with `cd push && npx wrangler deploy`. `sw.js` and `manifest.json` are the page's side.
 
-Announce to everyone subscribed: `push/announce.sh "It's out" "Calif's exploit is live. Slide to jailbreak."`
+Announce to everyone subscribed: `push/announce.sh "It's out" "A jailbreak is live. Slide to jailbreak."`
 (needs the token in `~/.config/jailbreakme/announce-token`, which is the Worker's `ANNOUNCE_TOKEN` secret).
 
 Release: set `RELEASE` in `app.js` to `{ payload, range: { min, max } }`. Until then, the slider opens "Not yet!".

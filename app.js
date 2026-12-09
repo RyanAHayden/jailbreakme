@@ -1,8 +1,8 @@
 import { detect, supported } from "./ios.js";
 import "./scroller.js";
 
-// The release switch. Set both when Calif's exploit ships; until then the slider says "coming soon".
-const RELEASE = null; // e.g. { payload: "/calif/", range: { min: [15, 0, 0], max: [27, 0, 1] } }
+// The release switch. Set both when a jailbreak ships; until then the slider says "coming soon".
+const RELEASE = null; // e.g. { payload: "/jb/", range: { min: [15, 0, 0], max: [27, 0, 1] } }
 
 const $ = id => document.getElementById(id);
 addEventListener("touchstart", () => {}, { passive: true }); // without a touch listener iOS never shows :active
@@ -71,7 +71,7 @@ reg?.then(r => r.pushManager.getSubscription()).then(s => { if (s && Notificatio
 
 $("notify").addEventListener("click", async () => {
   if (dev.ios && !standalone) { $("howto").hidden = false; return; }
-  if (!canPush) return say("This browser can't show notifications. Follow @calif_io instead.");
+  if (!canPush) return say("This browser can't show notifications. Check back here instead.");
   try {
     if (await Notification.requestPermission() !== "granted") return say("Notifications are off. Turn them on in Settings, then try again.");
     const r = await reg;

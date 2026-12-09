@@ -13,7 +13,7 @@ export function detect(ua, touchPoints = 0) {
   return { ios: true, version: null };
 }
 
-// ponytail: one flat range for the whole release; per-device lists when Calif's exploit ships with gaps.
+// ponytail: one flat range for the whole release; per-device lists when a release ships with gaps.
 export function supported(version, range) {
   if (!version || !range) return false;
   const cmp = (a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
