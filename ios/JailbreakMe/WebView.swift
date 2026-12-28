@@ -53,6 +53,7 @@ struct WebView: UIViewRepresentable {
         ) {
             guard message.name == "slider" else { return }
             if let action = message.body as? String, action == "release" {
+                SliderBridge.sliderReleased()
                 sliderReleased()
             }
         }
