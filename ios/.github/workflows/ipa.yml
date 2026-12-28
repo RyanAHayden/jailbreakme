@@ -1,0 +1,51 @@
+name: Build IPA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app
+      - name: Build archive
+        run: |
+          xcodebuild \
+            -scheme JailbreakMe \
+            -configuration Release \
+            -archivePath ${{github.workspace}}/build/JailbreakMe.xcarchive \
+            clean archive
+      - name: Export IPA (unsigned)
+        run: |
+          cat > ExportOptions.plist <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>method</key><string>development</string>
+    <key>signingStyle</key><string>manual</string>
+    <key>allowProvisioningUpdates</key><true/>
+    <key>compileBitcode</key><false/>
+    <key>destination</key><string>export</string>
+    <key>teamID</key><string>${{ secrets.APPLE_TEAM_ID }}</string>
+    <key>signingCertificate</key><string>Apple Development</string>
+    <key>provisioningProfiles</key>
+    <dict>
+        <key>dev.jailbreakme.app</key><string>${{ secrets.PROVISIONING_PROFILE }}</string>
+    </dict>
+</dict>
+</plist>
+EOF
+          xcodebuild -exportArchive \
+            -archivePath ${{github.workspace}}/build/JailbreakMe.xcarchive \
+            -exportOptionsPlist ExportOptions.plist \
+            -exportPath ${{github.workspace}}/output
+      - name: Upload IPA
+        uses: actions/upload-artifact@v3
+        with:
+          name: JailbreakMe.ipa
+          path: output/*.ipa
