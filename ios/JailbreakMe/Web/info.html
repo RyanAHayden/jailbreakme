@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000">
+<title>More Info · JailbreakMe</title>
+<meta name="description" content="A throwback to the original JailbreakMe: a one-slide Safari jailbreak page, ready for jailbreaks still to come.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JailbreakMe">
+<meta property="og:title" content="More Info · JailbreakMe">
+<meta property="og:description" content="A throwback to the original JailbreakMe: a one-slide Safari jailbreak page, ready for jailbreaks still to come.">
+<meta property="og:url" content="https://jailbreakme.dev/info.html">
+<meta property="og:image" content="https://jailbreakme.dev/og.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="JailbreakMe on an iPhone 4S: the purple nebula lock screen with slide to jailbreak, beside Coming soon.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jailbreakme.dev/info.html">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<!-- Opaque black, as in Cydian: under a translucent one iOS 26 blurs the top of the page in the Home Screen app. -->
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="JailbreakMe">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="scroller.js"></script>
+<script>addEventListener("gesturestart", e => e.preventDefault()); addEventListener("pagereveal", e => e.viewTransition?.types.add("push")); // which way the page slides (style.css)</script>
+</head>
+<body class="sub">
+<header class="navbar">
+  <a class="back" href="/" id="back">JailbreakMe</a>
+  <h1 class="nav-title">More Info</h1>
+</header>
+<div class="scroller"><main class="info">
+  <h2 class="group-header">About</h2>
+  <dl class="glass">
+    <dt>What is this?</dt><dd>A throwback to the original JailbreakMe: a one-slide jailbreak page that runs from Safari, ready for jailbreaks still to come. No computer, no cable, no signing.</dd>
+  </dl>
+  <h2 class="group-header">Release</h2>
+  <dl class="glass">
+    <dt>Which iOS versions?</dt><dd>None yet. When a jailbreak that runs from Safari is public, we'll list the versions it supports. The front page shows which version your iPhone is on.</dd>
+    <dt>When can I jailbreak?</dt><dd>Only once a working exploit is public. Turn on notifications on the front page to hear the moment it drops.</dd>
+    <dt>Should I update iOS?</dt><dd>Not if you want to jailbreak: stay on the version you have.</dd>
+  </dl>
+  <h2 class="group-header">Safety</h2>
+  <dl class="glass">
+    <dt>Is that other site real?</dt><dd>Any site selling an iOS 27 jailbreak, or asking you to install a profile or app first, is a scam. We will never charge or ask for either.</dd>
+    <dt>Is it safe?</dt><dd>Back up first. Restoring undoes a jailbreak, but your data is your responsibility.</dd>
+  </dl>
+  <p class="foot">jailbreakme.dev</p>
+</main></div>
+<script>
+// Back is a plain link home, not history.back(): Safari runs no view transition when it restores a page from history.
+addEventListener("touchstart", () => {}, { passive: true }); // without a touch listener iOS never shows :active</script>
+</body>
+</html>

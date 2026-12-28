@@ -28,6 +28,11 @@ const place = (to, animate) => {
 };
 
 const finish = () => {
+  if (window.webkit?.messageHandlers?.slider) {
+    label.textContent = "jailbreaking…";
+    window.webkit.messageHandlers.slider.postMessage("release");
+    return;
+  }
   if (ok) { label.textContent = "jailbreaking…"; location.href = RELEASE.payload; return; }
   place(0, true);
   if (!RELEASE) return popup(true);
