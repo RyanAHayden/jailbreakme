@@ -1,0 +1,23 @@
+# agent-runner (https://github.com/FIZL0/agent-runner)
+[plan]
+dir = "plan"
+journal = "journal"
+
+[run]
+auto_upgrade = true
+mode = "rapid"
+test = "tools/check.sh"
+slots = 3
+rules = "AGENTS.md"
+notes = ".runner"
+joinable = ["plan/TODO.md", "plan/DONE.md", "journal/*/*.md"]
+untested = ["*.md", "docs/*", "journal/*", "LICENSE*"]
+pass_env = ["SWIFT_TOOLCHAIN", "IOS_SDK"]
+
+[git]
+master_branch = "jailbreak"
+land_edited = "wip"
+
+[hooks]
+# Publishes the unsigned IPA to the shared tailnet app source when a merge changes the app or bundled web assets.
+merge = "tools/publish.sh"

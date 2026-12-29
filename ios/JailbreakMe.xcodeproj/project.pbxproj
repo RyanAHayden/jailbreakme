@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		A10000010000000000000001 /* JailbreakMeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000020000000000000001 /* JailbreakMeApp.swift */; };
 		A10000010000000000000002 /* WebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000020000000000000002 /* WebView.swift */; };
+		A10000010000000000000005 /* SliderBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000020000000000000007 /* SliderBridge.swift */; };
 		A10000010000000000000003 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10000020000000000000003 /* Assets.xcassets */; };
 		A10000010000000000000004 /* Web in Resources */ = {isa = PBXBuildFile; fileRef = A10000020000000000000004 /* Web */; };
 /* End PBXBuildFile section */
@@ -16,6 +17,7 @@
 /* Begin PBXFileReference section */
 		A10000020000000000000001 /* JailbreakMeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JailbreakMeApp.swift; sourceTree = "<group>"; };
 		A10000020000000000000002 /* WebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebView.swift; sourceTree = "<group>"; };
+		A10000020000000000000007 /* SliderBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SliderBridge.swift; sourceTree = "<group>"; };
 		A10000020000000000000003 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A10000020000000000000004 /* Web */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Web; sourceTree = "<group>"; };
 		A10000020000000000000005 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -46,6 +48,7 @@
 			children = (
 				A10000020000000000000001 /* JailbreakMeApp.swift */,
 				A10000020000000000000002 /* WebView.swift */,
+				A10000020000000000000007 /* SliderBridge.swift */,
 				A10000020000000000000003 /* Assets.xcassets */,
 				A10000020000000000000004 /* Web */,
 				A10000020000000000000005 /* Info.plist */,
@@ -133,6 +136,7 @@
 			files = (
 				A10000010000000000000001 /* JailbreakMeApp.swift in Sources */,
 				A10000010000000000000002 /* WebView.swift in Sources */,
+				A10000010000000000000005 /* SliderBridge.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -1,2 +1,5 @@
 .wrangler/
 ref/
+build/
+ios/build/
+ios/JailbreakMe/Web/
